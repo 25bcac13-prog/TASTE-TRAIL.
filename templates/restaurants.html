@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Restaurants | Taste Trail</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>TASTE TRAIL.</h1>
+        <a href="{{ url_for('home') }}">Home</a>
+    </header>
+
+    <main>
+        <h2>Explore Restaurants</h2>
+
+        <form action="{{ url_for('restaurants') }}" method="GET">
+            <input type="text" name="search"
+                   placeholder="Search restaurants or cuisine"
+                   value="{{ search }}">
+            <button type="submit">Search</button>
+        </form>
+
+        {% if restaurants %}
+            {% for restaurant in restaurants %}
+                <article>
+                    <h3>{{ restaurant['name'] }}</h3>
+                    <p>{{ restaurant['category'] }}</p>
+                    <p>{{ restaurant['description'] }}</p>
+                    <p>Rating: {{ restaurant['average_rating'] or 'No ratings yet' }}</p>
+                    <a href="{{ url_for('menu', restaurant_id=restaurant['id']) }}">
+                        View Menu
+                    </a>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p>No restaurants found. Try another search.</p>
+        {% endif %}
+    </main>
+</body>
+</html>
