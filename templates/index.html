@@ -31,13 +31,21 @@
 <main>
     <section class="hero">
         <p class="tagline">YOUR CITY. YOUR FOOD. YOUR STORY.</p>
-        <h1>Every bite has<br>a <span>story.</span></h1>
-        <p>Find hidden food gems, explore digital menus
-           and discover dishes people truly love.</p>
 
-        <form action="/search" method="GET" class="search">
-            <input type="text" name="q"
-                   placeholder="Search a dish or restaurant...">
+        <h1>Every bite has<br>a <span>story.</span></h1>
+
+        <p>
+            Find hidden food gems, explore digital menus
+            and discover dishes people truly love.
+        </p>
+
+        <form action="{{ url_for('restaurants') }}" method="GET" class="search">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search a dish or restaurant..."
+                required
+            >
             <button type="submit">Find Food</button>
         </form>
     </section>
