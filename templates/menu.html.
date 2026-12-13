@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu | Taste Trail</title>
+</head>
+<body>
+    <header>
+        <h1>TASTE TRAIL.</h1>
+        <a href="{{ url_for('restaurants') }}">Back to Restaurants</a>
+    </header>
+
+    <main>
+        <h2>{{ restaurant['name'] }} - Menu</h2>
+        <p>{{ restaurant['description'] }}</p>
+
+        {% if dishes %}
+            {% for dish in dishes %}
+                <article>
+                    <h3>{{ dish['dish_name'] }}</h3>
+                    <p>Category: {{ dish['category'] }}</p>
+                    <p>Price: ₹{{ dish['price'] }}</p>
+                    <a href="{{ url_for('review', restaurant_id=restaurant['id'], dish_id=dish['id']) }}">
+                        Write a Review
+                    </a>
+                    <a href="{{ url_for('reviews', restaurant_id=restaurant['id'], dish_id=dish['id']) }}">
+                        View Reviews
+                    </a>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p>No menu items added yet.</p>
+        {% endif %}
+    </main>
+</body>
+</html>
