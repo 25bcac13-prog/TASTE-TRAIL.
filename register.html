@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | TASTE TRAIL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">TASTE<span>TRAIL.</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/restaurants">Discover</a>
+        <a href="/login">Login</a>
+    </nav>
+</header>
+
+<section class="section">
+    <h1>Create Your Account</h1>
+    <p>Join TASTE TRAIL and share your food experiences.</p>
+
+    <form method="POST">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <br><br>
+
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <br><br>
+
+        <label>Password (at least 8 characters)</label>
+        <input type="password" name="password" minlength="8" required>
+
+        <br><br>
+
+        <button type="submit" class="button">Register</button>
+    </form>
+
+    <p>Already have an account? <a href="/login">Login here</a></p>
+</section>
+
+<footer>
+    <h2>TASTE TRAIL.</h2>
+    <p>Discover local food. Share honest reviews.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | TASTE TRAIL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">TASTE<span>TRAIL.</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/restaurants">Discover</a>
+    </nav>
+</header>
+
+<section class="section">
+    <p class="tagline">MANAGE YOUR PLATFORM</p>
+    <h1>Admin Dashboard</h1>
+    <p>Welcome to the TASTE TRAIL administration panel.</p>
+
+    <div class="food-grid">
+
+        <article class="food-card">
+            <div class="food-icon">🍽️</div>
+            <h3>Restaurants</h3>
+            <p>Manage restaurant information.</p>
+            <a href="/admin/restaurants" class="button">Manage Restaurants</a>
+        </article>
+
+        <article class="food-card">
+            <div class="food-icon">🥗</div>
+            <h3>Food Menu</h3>
+            <p>Add and manage food items.</p>
+            <a href="/admin/menu" class="button">Manage Menu</a>
+        </article>
+
+        <article class="food-card">
+            <div class="food-icon">⭐</div>
+            <h3>Customer Reviews</h3>
+            <p>View customer ratings and comments.</p>
+            <a href="/admin/reviews" class="button">View Reviews</a>
+        </article>
+
+    </div>
+</section>
+
+<footer>
+    <h2>TASTE TRAIL.</h2>
+    <p>Discover local food. Share honest reviews.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews | TASTE TRAIL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">TASTE<span>TRAIL.</span></div>
+    <nav>
+        <a href="/admin">Dashboard</a>
+        <a href="/restaurants">Discover</a>
+    </nav>
+</header>
+
+<section class="section">
+    <p class="tagline">ADMIN CONTROL PANEL</p>
+    <h1>Customer Reviews</h1>
+    <p>View ratings and comments submitted by customers.</p>
+
+    <div class="food-grid">
+        {% for review in reviews %}
+        <article class="food-card">
+            <h3>{{ review['dish_name'] }}</h3>
+            <p><strong>Restaurant:</strong> {{ review['restaurant_name'] }}</p>
+            <p><strong>Rating:</strong> {{ review['rating'] }} / 5 ⭐</p>
+            <p><strong>Comment:</strong> {{ review['comment'] }}</p>
+        </article>
+        {% else %}
+        <p>No customer reviews have been submitted yet.</p>
+        {% endfor %}
+    </div>
+
+    <br>
+    <a href="/admin" class="button">Back to Dashboard</a>
+</section>
+
+<footer>
+    <h2>TASTE TRAIL.</h2>
+    <p>Discover local food. Share honest reviews.</p>
+</footer>
+
+</body>
+</html>

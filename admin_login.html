@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | TASTE TRAIL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">TASTE<span>TRAIL.</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/restaurants">Discover</a>
+    </nav>
+</header>
+
+<section class="section">
+    <p class="tagline">ADMIN CONTROL PANEL</p>
+
+    <h1>Administrator Login</h1>
+    <p>Login to manage TASTE TRAIL.</p>
+
+    <form method="POST">
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter admin email" required>
+
+        <br><br>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Enter admin password" required>
+
+        <br><br>
+
+        <button type="submit" class="button">
+            Admin Login
+        </button>
+    </form>
+</section>
+
+<footer>
+    <h2>TASTE TRAIL.</h2>
+    <p>Discover local food. Share honest reviews.</p>
+</footer>
+
+</body>
+</html>

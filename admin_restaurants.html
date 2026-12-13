@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Restaurants | TASTE TRAIL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">TASTE<span>TRAIL.</span></div>
+    <nav>
+        <a href="/admin">Dashboard</a>
+        <a href="/restaurants">Discover</a>
+    </nav>
+</header>
+
+<section class="section">
+    <p class="tagline">ADMIN CONTROL PANEL</p>
+    <h1>Manage Restaurants</h1>
+
+    <article class="food-card">
+        <h2>Add New Restaurant</h2>
+
+        <form method="POST">
+            <label>Restaurant Name</label>
+            <input type="text" name="name" placeholder="Enter restaurant name" required>
+
+            <br><br>
+
+            <label>Category</label>
+            <input type="text" name="category" placeholder="Example: Indian, Italian" required>
+
+            <br><br>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Enter restaurant description" required></textarea>
+
+            <br><br>
+
+            <button type="submit" class="button">Add Restaurant</button>
+        </form>
+    </article>
+
+    <h2>Existing Restaurants</h2>
+
+    <div class="food-grid">
+        {% for restaurant in restaurants %}
+        <article class="food-card">
+            <h3>{{ restaurant['name'] }}</h3>
+            <p>{{ restaurant['category'] }}</p>
+            <p>{{ restaurant['description'] }}</p>
+
+            <form method="POST" action="/admin/delete-restaurant/{{ restaurant['id'] }}">
+                <button type="submit" class="button">Delete Restaurant</button>
+            </form>
+        </article>
+        {% else %}
+        <p>No restaurants available.</p>
+        {% endfor %}
+    </div>
+
+</section>
+
+<footer>
+    <h2>TASTE TRAIL.</h2>
+    <p>Discover local food. Share honest reviews.</p>
+</footer>
+
+</body>
+</html>

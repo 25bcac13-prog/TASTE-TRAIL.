@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ restaurant['name'] }} Menu | TASTE TRAIL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">TASTE<span>TRAIL.</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/restaurants">Discover</a>
+        <a href="/admin">Admin</a>
+    </nav>
+</header>
+
+<section class="section">
+
+    <p class="tagline">EXPLORE THE FLAVOURS</p>
+
+    <h1>{{ restaurant['name'] }}</h1>
+
+    <p>{{ restaurant['category'] }}</p>
+    <p>{{ restaurant['description'] }}</p>
+
+    <h2>Digital Food Menu</h2>
+
+    <div class="food-grid">
+
+        {% for dish in dishes %}
+
+        <article class="food-card">
+
+            <div class="food-icon">🍽️</div>
+
+            <h3>{{ dish['dish_name'] }}</h3>
+
+            <p>{{ dish['category'] }}</p>
+
+            <h3>₹{{ dish['price'] }}</h3>
+
+            {% if dish['average_rating'] %}
+                <p>⭐ {{ dish['average_rating'] }} / 5</p>
+                <p>{{ dish['review_count'] }} customer reviews</p>
+            {% else %}
+                <p>⭐ No ratings yet</p>
+            {% endif %}
+
+            <a href="{{ url_for('review', restaurant_id=restaurant['id'], dish_id=dish['id']) }}" class="button">
+                Rate This Dish
+            </a>
+
+            <br><br>
+
+            <a href="{{ url_for('show_reviews', restaurant_id=restaurant['id'], dish_id=dish['id']) }}" class="button">
+                View Reviews
+            </a>
+
+        </article>
+
+        {% else %}
+
+        <p>No food items available for this restaurant.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <br>
+
+    <a href="/restaurants" class="button">Back to Restaurants</a>
+
+</section>
+
+<footer>
+    <h2>TASTE TRAIL.</h2>
+    <p>Discover local food. Share honest reviews.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Menu | TASTE TRAIL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">TASTE<span>TRAIL.</span></div>
+    <nav>
+        <a href="/admin">Dashboard</a>
+        <a href="/restaurants">Discover</a>
+    </nav>
+</header>
+
+<section class="section">
+    <p class="tagline">ADMIN CONTROL PANEL</p>
+    <h1>Manage Food Menu</h1>
+
+    <article class="food-card">
+        <h2>Add New Food Item</h2>
+
+        <form method="POST">
+            <label>Select Restaurant</label>
+            <select name="restaurant_id" required>
+                <option value="">Choose Restaurant</option>
+                {% for restaurant in restaurants %}
+                <option value="{{ restaurant['id'] }}">
+                    {{ restaurant['name'] }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <br><br>
+
+            <label>Food Name</label>
+            <input type="text" name="dish_name" placeholder="Enter food name" required>
+
+            <br><br>
+
+            <label>Price (₹)</label>
+            <input type="number" name="price" min="0" step="0.01" placeholder="Enter price" required>
+
+            <br><br>
+
+            <label>Food Category</label>
+            <input type="text" name="category" placeholder="Example: Pizza, Dessert" required>
+
+            <br><br>
+
+            <button type="submit" class="button">Add Food Item</button>
+        </form>
+    </article>
+
+    <h2>Existing Food Items</h2>
+
+    <div class="food-grid">
+        {% for dish in dishes %}
+        <article class="food-card">
+            <h3>{{ dish['dish_name'] }}</h3>
+            <p>Restaurant: {{ dish['restaurant_name'] }}</p>
+            <p>Category: {{ dish['category'] }}</p>
+            <p>Price: ₹{{ dish['price'] }}</p>
+
+            <form method="POST" action="/admin/delete-menu/{{ dish['id'] }}">
+                <button type="submit" class="button">Delete Food Item</button>
+            </form>
+        </article>
+        {% else %}
+        <p>No food items available.</p>
+        {% endfor %}
+    </div>
+
+</section>
+
+<footer>
+    <h2>TASTE TRAIL.</h2>
+    <p>Discover local food. Share honest reviews.</p>
+</footer>
+
+</body>
+</html>

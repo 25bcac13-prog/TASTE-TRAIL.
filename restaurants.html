@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Restaurants | TASTE TRAIL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">TASTE<span>TRAIL.</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/restaurants">Discover</a>
+        <a href="/admin">Admin</a>
+    </nav>
+</header>
+
+<section class="section">
+
+    <p class="tagline">FIND YOUR NEXT FAVOURITE</p>
+
+    <h1>Discover Restaurants</h1>
+
+    <p>Explore local restaurants, discover delicious food and read customer reviews.</p>
+
+    <form method="GET" action="/restaurants">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search restaurants or categories..."
+            value="{{ search }}"
+        >
+        <button type="submit" class="button">Search</button>
+    </form>
+
+    <br>
+
+    <div class="food-grid">
+
+        {% for restaurant in restaurants %}
+
+        <article class="food-card">
+
+            <div class="food-icon">🍴</div>
+
+            <h2>{{ restaurant['name'] }}</h2>
+
+            <p>{{ restaurant['category'] }}</p>
+
+            <p>{{ restaurant['description'] }}</p>
+
+            {% if restaurant['review_count'] > 0 %}
+                <p>⭐ {{ restaurant['average_rating'] }} / 5</p>
+                <p>{{ restaurant['review_count'] }} customer reviews</p>
+            {% else %}
+                <p>⭐ No ratings yet</p>
+            {% endif %}
+
+            <a href="{{ url_for('menu', restaurant_id=restaurant['id']) }}"
+               class="button">
+                Explore Menu
+            </a>
+
+        </article>
+
+        {% else %}
+
+        <p>No restaurants found. Try another search.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <br>
+
+    <a href="/" class="button">Back to Home</a>
+
+</section>
+
+<footer>
+    <h2>TASTE TRAIL.</h2>
+    <p>Discover local food. Share honest reviews.</p>
+</footer>
+
+</body>
+</html>

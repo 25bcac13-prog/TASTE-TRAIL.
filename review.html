@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Dish | TASTE TRAIL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">TASTE<span>TRAIL.</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/restaurants">Discover</a>
+    </nav>
+</header>
+
+<section class="section">
+    <p class="tagline">SHARE YOUR EXPERIENCE</p>
+    <h1>Review {{ dish['dish_name'] }}</h1>
+    <p>Restaurant: {{ restaurant['name'] }}</p>
+    <p>Price: ₹{{ dish['price'] }}</p>
+
+    <form method="POST">
+        <label for="rating">Your rating (1 to 5 stars)</label>
+        <select name="rating" id="rating" required>
+            <option value="">Choose rating</option>
+            <option value="5">★★★★★ - Excellent</option>
+            <option value="4">★★★★ - Very Good</option>
+            <option value="3">★★★ - Good</option>
+            <option value="2">★★ - Fair</option>
+            <option value="1">★ - Poor</option>
+        </select>
+
+        <br><br>
+
+        <label for="comment">Your comment</label>
+        <textarea name="comment" id="comment" rows="5"
+                  placeholder="Share your experience..." required></textarea>
+
+        <br><br>
+
+        <button type="submit" class="button">Submit Review</button>
+    </form>
+</section>
+
+<footer>
+    <h2>TASTE TRAIL.</h2>
+    <p>Discover local food. Share honest reviews.</p>
+</footer>
+
+</body>
+</html>

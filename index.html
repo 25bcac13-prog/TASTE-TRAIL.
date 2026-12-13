@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASTE TRAIL | Discover Your Next Bite</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">TASTE<span>TRAIL.</span></div>
+
+    <nav>
+        <a href="/">Discover</a>
+        <a href="#trending">Trending Bites</a>
+        <a href="#features">Explore</a>
+    </nav>
+
+    {% if session.get('user_id') %}
+        <div>
+            <span>Welcome, {{ session.get('user_name') }}!</span>
+            <a class="login" href="/logout">Logout</a>
+        </div>
+    {% else %}
+        <a class="login" href="/login">Taste In</a>
+    {% endif %}
+</header>
+
+<main>
+    <section class="hero">
+        <p class="tagline">YOUR CITY. YOUR FOOD. YOUR STORY.</p>
+        <h1>Every bite has<br>a <span>story.</span></h1>
+        <p>Find hidden food gems, explore digital menus
+           and discover dishes people truly love.</p>
+
+        <form action="/search" method="GET" class="search">
+            <input type="text" name="q"
+                   placeholder="Search a dish or restaurant...">
+            <button type="submit">Find Food</button>
+        </form>
+    </section>
+
+    <section id="trending" class="section">
+        <p class="tagline">THE CROWD LOVES THESE</p>
+        <h2>Trending Bites</h2>
+
+        <div class="food-grid">
+            <article class="food-card">
+                <div class="food-icon">🍕</div>
+                <h3>Cheese Burst Pizza</h3>
+                <p>Pizza Corner</p>
+                <p>⭐ 4.8 / 5</p>
+            </article>
+
+            <article class="food-card">
+                <div class="food-icon">🍔</div>
+                <h3>Classic Burger</h3>
+                <p>Urban Bites</p>
+                <p>⭐ 4.6 / 5</p>
+            </article>
+
+            <article class="food-card">
+                <div class="food-icon">🍜</div>
+                <h3>Spicy Noodles</h3>
+                <p>Spice Street</p>
+                <p>⭐ 4.9 / 5</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="features" class="section features">
+        <h2>Explore Your Taste</h2>
+
+        <div class="feature-grid">
+            <div>
+                🔎
+                <h3>Dish Detective</h3>
+                <p>Find the highest-rated dishes.</p>
+            </div>
+
+            <div>
+                💰
+                <h3>Budget Bites</h3>
+                <p>Discover food within your budget.</p>
+            </div>
+
+            <div>
+                📖
+                <h3>Dish Passport</h3>
+                <p>Keep track of your food discoveries.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <h2>TASTE TRAIL.</h2>
+    <p>Discover local food. Share honest reviews.</p>
+    <p>Restaurant Menu & Review Website | BCA Project</p>
+</footer>
+
+</body>
+</html>

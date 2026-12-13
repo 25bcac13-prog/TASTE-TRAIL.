@@ -1,0 +1,158 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf2;
+    color: #35251f;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #fffaf2;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #e87536;
+}
+
+nav a {
+    text-decoration: none;
+    color: #35251f;
+    margin: 0 12px;
+}
+
+.login, .search button {
+    background: #e87536;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hero {
+    background: #382820;
+    color: white;
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.tagline {
+    color: #e87536;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #f49a5b;
+}
+
+.hero p {
+    line-height: 1.7;
+}
+
+.search {
+    margin: 30px auto 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.search input {
+    width: 350px;
+    padding: 15px;
+    border-radius: 25px;
+    border: none;
+}
+
+.section {
+    padding: 65px 8%;
+}
+
+.section h2 {
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.food-grid, .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.food-card, .feature-grid div {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #0000000d;
+}
+
+.food-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.food-card h3, .feature-grid h3 {
+    margin-bottom: 10px;
+}
+
+.food-card p, .feature-grid p {
+    color: #786b63;
+    margin-top: 10px;
+}
+
+.features {
+    background: #f5eadb;
+}
+
+footer {
+    background: #382820;
+    color: white;
+    text-align: center;
+    padding: 35px;
+    line-height: 2;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .food-grid, .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search {
+        flex-direction: column;
+    }
+
+    .search input {
+        width: 100%;
+    }
+}

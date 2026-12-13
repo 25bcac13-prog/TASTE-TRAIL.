@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TASTE TRAIL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <div class="logo">TASTE<span>TRAIL.</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/restaurants">Discover</a>
+        <a href="/register">Register</a>
+    </nav>
+</header>
+
+<section class="section">
+    <h1>Welcome Back!</h1>
+    <p>Login to your TASTE TRAIL account.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p style="color:red;">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Gmail Address</label>
+        <input type="email" name="email"
+               placeholder="Enter your Gmail address" required>
+
+        <br><br>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Enter your password" required>
+
+        <br><br>
+
+        <button type="submit" class="button">Taste In</button>
+    </form>
+
+    <p>Don't have an account? <a href="/register">Register here</a></p>
+</section>
+
+<footer>
+    <h2>TASTE TRAIL.</h2>
+    <p>Discover local food. Share honest reviews.</p>
+</footer>
+</body>
+</html>
